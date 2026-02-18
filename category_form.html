@@ -1,0 +1,12 @@
+{% extends 'students/base.html' %}
+{% block content %}
+
+<h3>Add Category</h3>
+
+<form method="post" class="card p-4">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn btn-success">Save</button>
+</form>
+
+{% endblock %}

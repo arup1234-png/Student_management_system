@@ -1,0 +1,27 @@
+{% extends "students/base.html" %}
+{% block content %}
+
+<h3>Add Student</h3>
+<form method="post" enctype="multipart/form-data">
+{{ form.profile_picture }}
+</form>
+<form method="post" class="card p-4 shadow-sm">
+  {% csrf_token %}
+
+  <input type="text" name="name" placeholder="Name" class="form-control mb-2" required>
+  <input type="email" name="email" placeholder="Email" class="form-control mb-2" required>
+  <input type="text" name="register_number" placeholder="Register Number" class="form-control mb-2">
+  <input type="text" name="course" placeholder="Course" class="form-control mb-2">
+  <input type="text" name="batch" placeholder="Batch" class="form-control mb-2">
+  <input type="text" name="department" placeholder="Department" class="form-control mb-2">
+
+  <select name="status" class="form-control mb-3">
+    <option value="active">Active</option>
+    <option value="inactive">Inactive</option>
+  </select>
+
+  <button class="btn btn-success">Save Student</button>
+
+</form>
+
+{% endblock %}

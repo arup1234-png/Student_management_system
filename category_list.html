@@ -1,0 +1,15 @@
+{% extends 'students/base.html' %}
+{% block content %}
+
+<h3>Categories</h3>
+<a href="{% url 'category_create' %}" class="btn btn-primary mb-2">Add Category</a>
+
+<ul class="list-group">
+  {% for c in categories %}
+    <li class="list-group-item">{{ c.name }} — {{ c.description }}</li>
+  {% empty %}
+    <li class="list-group-item text-muted">No categories added.</li>
+  {% endfor %}
+</ul>
+
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "students/base.html" %}
+{% block content %}
+
+<div class="text-center py-5">
+
+  <!-- Title -->
+  <h1 class="fw-bold display-5 mb-3 gradient-text">
+    Student Management System
+  </h1>
+
+  <p class="lead text-light opacity-75 mb-4">
+    School of Sciences • Manage Students, Achievements & Categories
+  </p>
+
+  <!-- Action Buttons -->
+  <div class="d-flex justify-content-center gap-3 flex-wrap">
+
+    {% if user.is_authenticated %}
+        <a href="{% url 'student_list' %}" class="btn btn-primary btn-lg px-4 shadow">
+          Go to Dashboard
+        </a>
+
+        <a href="{% url 'logout' %}" class="btn btn-danger btn-lg px-4 shadow">
+          Logout
+        </a>
+
+    {% else %}
+        <a href="{% url 'login' %}" class="btn btn-primary btn-lg px-4 shadow">
+          Admin Login
+        </a>
+
+        <a href="{% url 'signup' %}" class="btn btn-success btn-lg px-4 shadow">
+          Admin Signup
+        </a>
+    {% endif %}
+
+  </div>
+
+</div>
+
+
+<!-- ===== Feature Cards ===== -->
+<div class="row mt-5 g-4">
+
+  <div class="col-md-4">
+    <div class="card p-4 text-center glass-container h-100">
+      <h4 class="fw-semibold">Student Records</h4>
+      <p class="text-light opacity-75">
+        Store and manage complete academic student information.
+      </p>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card p-4 text-center glass-container h-100">
+      <h4 class="fw-semibold">Achievements</h4>
+      <p class="text-light opacity-75">
+        Track certifications, internships, events, and performance.
+      </p>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card p-4 text-center glass-container h-100">
+      <h4 class="fw-semibold">Category Management</h4>
+      <p class="text-light opacity-75">
+        Organize achievements into meaningful academic categories.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

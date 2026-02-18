@@ -1,0 +1,204 @@
+{% extends 'students/base.html' %}
+{% block content %}
+
+<!-- ================= PROFILE HEADER ================= -->
+<!-- ================= PROFILE HEADER ================= -->
+<div class="card p-4 mb-4 profile-header">
+
+  <div class="row align-items-center justify-content-center">
+
+    <!-- Profile Picture -->
+    <div class="col-md-3 text-center mb-3 mb-md-0">
+      {% if student.profile_picture %}
+        <img src="{{ student.profile_picture.url }}" class="profile-img shadow">
+      {% else %}
+        <div class="profile-placeholder shadow">
+          {{ student.name|first }}
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Student Details -->
+    <div class="col-md-7">
+
+      <!-- Name centered inside info area -->
+      <h2 class="fw-semibold mb-4 text-md-start text-center">
+        {{ student.name }}
+      </h2>
+
+      <!-- Info Grid -->
+      <div class="row gy-3 text-md-start text-center">
+
+        <div class="col-md-6">
+          <p class="label">Email</p>
+          <h6 class="mb-0">{{ student.email }}</h6>
+        </div>
+
+        <div class="col-md-6">
+          <p class="label">Register Number</p>
+          <h6 class="mb-0">{{ student.register_number }}</h6>
+        </div>
+
+        <div class="col-md-4">
+          <p class="label">Course</p>
+          <h6 class="mb-0">{{ student.course }}</h6>
+        </div>
+
+        <div class="col-md-4">
+          <p class="label">Batch</p>
+          <h6 class="mb-0">{{ student.batch }}</h6>
+        </div>
+
+        <div class="col-md-4">
+          <p class="label">Department</p>
+          <h6 class="mb-0">{{ student.department }}</h6>
+        </div>
+
+        <!-- Status -->
+        <div class="col-md-12 mt-2 text-md-start text-center">
+          {% if student.status == "active" %}
+            <span class="badge bg-success px-3 py-2">Active</span>
+          {% else %}
+            <span class="badge bg-danger px-3 py-2">Inactive</span>
+          {% endif %}
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ================= ACHIEVEMENTS SECTION ================= -->
+<div class="card p-4 fade-in">
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="fw-semibold mb-0">Achievements</h4>
+
+    <a href="{% url 'achievement_create' student.id %}" class="btn btn-success btn-sm">
+      + Add Achievement
+    </a>
+  </div>
+
+  <div class="table-responsive">
+
+    <table class="table table-hover align-middle text-center modern-table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Category</th>
+          <th>Status</th>
+          <th>Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+      {% for a in student.achievements.all %}
+        <tr class="table-row">
+
+          <!-- Title -->
+          <td class="fw-medium">{{ a.title }}</td>
+
+          <!-- Category -->
+          <td>
+            <span class="badge bg-info text-dark px-3 py-2">
+              {{ a.category }}
+            </span>
+          </td>
+
+          <!-- Status -->
+          <td>
+            {% if a.status == "Completed" %}
+              <span class="badge bg-success px-3 py-2">Completed</span>
+            {% else %}
+              <span class="badge bg-warning text-dark px-3 py-2">Incomplete</span>
+            {% endif %}
+          </td>
+
+          <!-- Date -->
+          <td>{{ a.date }}</td>
+
+          <!-- Actions -->
+          <td>
+            <div class="d-flex justify-content-center gap-2">
+
+              <a href="{% url 'achievement_update' a.id %}"
+                 class="btn btn-sm btn-warning px-3">
+                 Edit
+              </a>
+
+              <a href="{% url 'achievement_delete' a.id %}"
+                 class="btn btn-sm btn-danger px-3">
+                 Delete
+              </a>
+
+            </div>
+          </td>
+
+        </tr>
+
+      {% empty %}
+        <tr>
+          <td colspan="5" class="text-muted py-4">
+            No achievements added yet.
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+
+  </div>
+</div>
+
+
+<!-- ================= BACK BUTTON ================= -->
+<div class="mt-4">
+  <a href="{% url 'student_list' %}" class="btn btn-primary">
+    ← Back to Dashboard
+  </a>
+</div>
+
+
+<!-- ================= PAGE STYLES ================= -->
+<style>
+
+.profile-header {
+  border-radius: 180px;
+  max-width: 950px;          /* keeps white card nicely centered */
+  margin: 0 auto;            /* horizontal centering */
+}
+
+.profile-img {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid rgba(0,0,0,0.08);
+}
+
+.profile-placeholder {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1f6feb, #00c6a7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 50px;
+  font-weight: 600;
+  color: #002;
+}
+
+.label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: rgba(0,0,0,0.45);
+  margin-bottom: 2px;
+}
+
+
+</style>
+
+{% endblock %}
